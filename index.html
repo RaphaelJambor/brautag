@@ -208,7 +208,7 @@ h2.s{font-size:clamp(28px,5vw,44px);margin:36px 0 12px}
 </style>
 <section class="pg" id="p-quiz">
   <div class="wrap">
-    <p class="kicker">Für die Stunde Hopfenkochen</p>
+    <p class="kicker">Für die 90 Minuten Hopfenkochen</p>
     <h2 class="t">Bier-Quiz</h2>
     <div class="rule" id="quiz"></div>
     <div class="facts"><div><span class="num score" id="score">0/0</span><p>Richtige Antworten. Wer verliert, schrubbt den Topf.</p></div></div>
@@ -240,7 +240,7 @@ h2.s{font-size:clamp(28px,5vw,44px);margin:36px 0 12px}
 <script>
 {
 const PAGES=[["start","Start","Das Bier in Zahlen"],["vorbereitung","Vorbereitung","Besorgen, Rollen, Regeln"],["stationen","Stationen","Zehn Schritte zum Pils"],["verkostung","Verkostung","Neun Biere bewerten"],["quiz","Quiz","Für die Wartezeit"],["bottle-art","Bottle Art","Flaschen mit Signature-Look"],["danach","Danach","Gären, abfüllen, trinken"]];
-const FACTS=[["920 g","Pilsner Malz","Das ganze Malz für ca. 4,5 Liter. Fast alles, was das Bier an Farbe, Zucker und Körper hat, steckt da drin."],["4","Zutaten","Wasser, Malz, Hopfen, Hefe. Mehr nicht."],["64 °C","Die wichtigste Zahl","Bei dieser Temperatur entsteht der Zucker, aus dem später Alkohol wird."],["14:30","bis 20:00","Gut viereinhalb Stunden vom ersten Wasser bis zum Anstellen der Hefe. Ab ca. 19:15 bleibt Zeit fürs Pils-Duell, Aufräumen und Puffer."],["60","Minuten Kochen","Hopfen in zwei Gaben: früh für die Bittere, spät für den Duft."],["1842","Das erste Pils","In Pilsen gebraut. Seitdem ist es das meistgetrunkene Bier der Welt."]];
+const FACTS=[["920 g","Pilsner Malz","Das ganze Malz für ca. 4,5 Liter. Fast alles, was das Bier an Farbe, Zucker und Körper hat, steckt da drin."],["4","Zutaten","Wasser, Malz, Hopfen, Hefe. Mehr nicht."],["64 °C","Die wichtigste Zahl","Bei dieser Temperatur entsteht der Zucker, aus dem später Alkohol wird."],["14:30","bis 20:00","Gut fünf Stunden vom ersten Wasser bis zum Anstellen der Hefe. Ab ca. 19:45 noch Pils-Duell und kurz aufräumen."],["90","Minuten Kochen","Hopfen in zwei Gaben: früh für die Bittere, spät für den Duft."],["1842","Das erste Pils","In Pilsen gebraut. Seitdem ist es das meistgetrunkene Bier der Welt."]];
 const BUY=["Malz, Hopfen, Hefe, Gärröhrchen, Thermometer (bestellt)","Lebensmittelechter Eimer, Abdeckung: Frischhaltefolie und Gummiband oder ein großer Deckel","Trichter","Spülhandschuhe zum Läutern","Kleine Probiergläser, Brezeln oder Brot","Stift und Klebeband","Acrylstifte Schwarz und Weiß (hast du)","Optional: Jodtinktur oder Betaisodona aus der Apotheke","Station 1: weiches stilles Mineralwasser","Station 2: Schwarzbier oder Münchner Dunkel","Station 3: Hefeweizen","Station 4: alkoholfreies Pils","Station 5: Märzen oder Festbier","Station 7: Kellerbier","Station 8: IPA","Station 9: Kölsch oder Alt","Station 10: zwei Pils, ein herbes und ein mildes"];
 const EVE=["Malz abwiegen (920 g) und Hopfen in vier Schälchen teilen","Töpfe, Löffel und Siebe spülen","Hefe in den Kühlschrank","Eis machen","Geschirrtuch ohne Waschmittel auskochen","Thermometer testen: Eiswasser ≈ 0 °C, kochendes Wasser ≈ 100 °C","Hopfen abwiegen, Alpha-Wert notieren","Verkostungsbiere kalt stellen","Diese Seite aufs Handy, Ton an"];
 const ROLES=[["Braumeister","Hat den Plan im Blick, liest die Ansage vor und gibt das Startsignal für jede Station."],["Rührmeister","Rührt, misst und meldet die Temperatur. Trägt sie ins Brauprotokoll ein."],["Sommelier","Schenkt die Probe ein, moderiert die Verkostung und notiert die Noten."],["Tausch","Zur Halbzeit beim Hopfenkochen wechseln die Rollen."]];
@@ -283,19 +283,19 @@ const S=[
  w:"<p>Die Malzschalen im Tuch wirken wie ein Filter. Durch Absetzen und Kaltlagern wird unser Pils trotzdem schön klar. Lässt man die Trübstoffe bewusst drin und trinkt das Bier jung, wird es ein Kellerbier.</p>",
  b:"Kellerbier",bd:"Naturtrüb, mild und hefig, zum Beispiel ein fränkisches Zwickl.",
  a:"<p><b>Treber probieren:</b> Die ausgelaugten Malzreste schmecken nur noch nach Getreide, der Zucker ist jetzt in der Würze. Nicht wegwerfen: 250 g Treber in einen normalen Brotteig ergeben Treberbrot.</p>"},
-{t:"17:05",n:"Hopfenkochen",m:60,o:"Der Höhepunkt am Herd: 60 Minuten sprudelnd kochen in zwei Töpfen, Hopfen in zwei Gaben. Gleich duftet die ganze Küche nach Bier. Zur Halbzeit Rollen tauschen.",h:"Hopfengabe, Quiz und Bottle Art, Runde 2",
- s:["Vorderwürze auf 5-l- und 4-l-Topf aufteilen, je höchstens zwei Drittel voll","Beide sprudelnd kochen, erst dann den Timer starten","Minute 0: Bitterhopfen (ca. 10 g) halbe-halbe in beide Töpfe","Minute 30: Rollen tauschen","Minute 50: Aromahopfen (4 g) halbe-halbe in beide Töpfe"],
+{t:"17:05",n:"Hopfenkochen",m:90,o:"Der Höhepunkt am Herd: 90 Minuten sprudelnd kochen in zwei Töpfen, Hopfen in zwei Gaben. Gleich duftet die ganze Küche nach Bier. Zur Halbzeit Rollen tauschen.",h:"Hopfengabe, Quiz und Bottle Art, Runde 2",
+ s:["Vorderwürze auf 5-l- und 4-l-Topf aufteilen, je höchstens zwei Drittel voll","Beide sprudelnd kochen, erst dann den Timer starten","Minute 0: Bitterhopfen (ca. 9 g) halbe-halbe in beide Töpfe","Minute 45: Rollen tauschen","Minute 80: Aromahopfen (4 g) halbe-halbe in beide Töpfe"],
  x:"Würze kocht gerne über. Beim Aufkochen am Topf bleiben und die Hitze kurz runterdrehen, wenn Schaum hochsteigt.",
  w:"<p>Je länger Hopfen kocht, desto mehr Bittere gibt er ab und desto mehr Aroma verdampft. Gibt man nach dem Kochen und sogar während der Gärung noch Hopfen dazu (Kalthopfung), entsteht ein India Pale Ale voller Frucht.</p>",
  b:"IPA",bd:"Riecht ihr Zitrus oder Mango? Das sind Hopfenaromen, keine Fruchtzusätze.",
  a:"<p><b>Hopfentee:</b> 1 übriges Pellet 5 Minuten in heißem Wasser ziehen lassen und probieren. So schmeckt Hopfen pur.</p><p><b>Bier-Quiz</b> und <b>Bottle Art, Runde 2</b>: beide im Menü.</p>"},
-{t:"18:25",n:"Kühlen",m:30,o:"Schnell runter mit der Temperatur. Ab jetzt ist jede Berührung eine Hygienefrage.",h:"Bier vor der Gärung probieren",
+{t:"18:55",n:"Kühlen",m:30,o:"Schnell runter mit der Temperatur. Ab jetzt ist jede Berührung eine Hygienefrage.",h:"Bier vor der Gärung probieren",
  s:["Beide Töpfe mit Deckel ins Eiswasser","Eiswasser nachfüllen, wenn es warm wird","Eimer, Sieb, Kelle und Gärröhrchen abkochen oder heiß ausspülen","Ziel: ca. 12–15 °C"],
  x:"Die Töpfe sind schwer und heiß. Zu zweit tragen und das Spülbecken vorher leer räumen.",
  w:"<p>Mit obergäriger Hefe dürften wir schon bei 18–20 °C anstellen, dann würde es ein Kölsch oder Alt. Unsere untergärige Pilshefe mag es kühler.</p>",
  b:"Kölsch oder Alt",bd:"Beide obergärig und trotzdem mild. Das Kölsch ist der hellste Verwandte eures Pils.",
  a:"<p><b>Würze probieren:</b> Mit einem abgekochten Löffel. So schmeckt Bier vor der Gärung: süß, bitter und ohne Alkohol.</p>"},
-{t:"18:55",n:"Anstellen",m:20,o:"Finale: Die Hefe kommt rein. Ab jetzt arbeitet sie, nicht mehr wir. Zum Abschluss der Brauergruß, die Taufe und das Pils-Duell.",h:"Taufe und blindes Pils-Duell",
+{t:"19:25",n:"Anstellen",m:20,o:"Finale: Die Hefe kommt rein. Ab jetzt arbeitet sie, nicht mehr wir. Zum Abschluss der Brauergruß, die Taufe und das Pils-Duell.",h:"Taufe und blindes Pils-Duell",
  s:["Würze 15 Minuten absetzen lassen, Bodensatz im Topf lassen","Durchs feine Sieb in den Eimer umfüllen","Kräftig belüften: zwischen Eimer und Topf hin- und hergießen","Hefe aufstreuen","Abdecken: Gärröhrchen, Folie mit Gummiband oder Deckel","Eimer an den kühlen Ort","Brauergruß, dann aufräumen"],
  w:"<p>Die Hefe braucht am Anfang Sauerstoff, um sich zu vermehren, darum belüften wir jetzt kräftig. Später ist Sauerstoff schlecht, weil das Bier sonst alt schmeckt.</p>",
  b:"Pils-Duell, blind",bd:"Ein herbes Pils (z. B. Jever) gegen ein mildes (z. B. Pilsner Urquell). Einer schenkt verdeckt ein, der andere rät. In welche Richtung soll euer Pils gehen?",
