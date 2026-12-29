@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brautag</title>
+<meta name="claude:search" content="Interaktive Begleitseite für einen Brau-Workshop zu Hause: ein Pils in zehn Stationen mit Timer, Vorlesefunktion, Brauprotokoll, Verkostung mit Noten und Aromawörtern, Bier-Quiz und Bottle Art. Vorbereitung, Rollen und Spielregeln auf eigener Seite vor dem Start. Dunkler bernsteinfarbener Verlauf mit Körnung, riesige breite Ziffern und ein nummeriertes Vollbildmenü, wie eine Event-Microsite.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800;125,900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#fff;--soft:rgba(255,255,255,.72);--line:rgba(255,255,255,.22);--amber:#f2a516;--hop:#b8e06a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;color:var(--ink);font:17px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh;background:radial-gradient(120% 80% at 50% 110%,#d98a12 0%,#8a4507 35%,#2a1203 70%,#070403 100%) fixed #070403}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:overlay;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+h1,h2,.num{font-family:Archivo,Inter,sans-serif;font-stretch:125%;font-weight:900;line-height:.9;letter-spacing:-.02em;margin:0}
+h3{font-size:22px;font-weight:600;margin:0 0 6px;letter-spacing:-.01em}
+p{margin:0 0 10px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px;position:relative}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border-radius:999px;border:1.5px solid var(--ink);background:none;padding:0 20px}
+button.solid{background:var(--ink);color:#120802;border-color:var(--ink);font-weight:600}
+button:focus-visible,input:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hd{position:sticky;top:0;z-index:20;padding:18px 0;background:linear-gradient(#070403,rgba(7,4,3,0))}
+.hd .wrap{display:flex;align-items:center;gap:14px}
+.brand{font-weight:600;text-decoration:none;font-size:17px}
+.hd small{color:var(--soft);font-size:15px}
+.burger{margin-left:auto;border:0;border-radius:0;width:64px;padding:0;position:relative}
+.burger i{position:absolute;left:0;right:0;height:1.5px;background:#fff;transition:transform .25s,top .25s}
+.burger i:first-child{top:16px}.burger i:last-child{top:26px}
+.open .burger i:first-child{top:21px;transform:rotate(12deg)}.open .burger i:last-child{top:21px;transform:rotate(-12deg)}
+.menu{position:fixed;inset:0;z-index:15;display:none;align-items:flex-end;padding:90px 0 32px;background:radial-gradient(120% 80% at 50% 110%,#d98a12 0%,#8a4507 35%,#2a1203 70%,#070403 100%)}
+.open .menu{display:flex}
+.menu .wrap{width:100%}
+.menu ol{list-style:none;margin:0;padding:0;border-top:1.5px solid #fff}
+.menu a{display:flex;align-items:baseline;gap:14px;text-decoration:none;padding:10px 0;border-bottom:1px solid var(--line)}
+.menu sup{font-size:13px;width:18px}
+.menu b{font-size:clamp(30px,6vw,54px);font-weight:500;letter-spacing:-.03em;line-height:1.1}
+.menu span{margin-left:auto;color:var(--soft);font-size:15px;text-align:right}
+</style>
+<header class="hd" id="hd">
+  <div class="wrap">
+    <a class="brand" href="#start">Brautag.</a><small id="sub">Pils</small>
+    <button class="burger" id="burger" aria-label="Menü" aria-expanded="false"><i></i><i></i></button>
+  </div>
+</header>
+<nav class="menu" id="menu" aria-label="Seiten"><div class="wrap"><ol id="menulist"></ol></div></nav>
+
+<style>
+section.pg{display:none;padding:8px 0 64px}
+section.pg.on{display:block}
+.mega{font-size:clamp(84px,24vw,300px);margin:6px 0 18px}
+.rule{border-top:1.5px solid #fff}
+.facts>div{display:grid;grid-template-columns:minmax(0,1fr);padding:18px 0;border-bottom:1px solid var(--line)}
+@media(min-width:800px){.facts>div{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:end}}
+.num{font-size:clamp(56px,13vw,120px)}
+.facts p{color:var(--soft);max-width:60ch}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.kicker{color:var(--soft);font-size:15px;margin:0 0 6px}
+h2.t{font-size:clamp(44px,10vw,110px);margin:4px 0 22px}
+</style>
+
+<section class="pg" id="p-start">
+  <div class="wrap">
+    <h1 class="mega">PILS</h1>
+    <div class="rule facts" id="startfacts"></div>
+    <div class="cta"><button class="solid" data-go="vorbereitung">Vorbereitung &amp; Regeln</button><button data-go="stationen">Direkt zu Station 1</button></div>
+  </div>
+</section>
+
+<style>
+.list>div{padding:16px 0;border-bottom:1px solid var(--line)}
+.list p{color:var(--soft);margin:0}
+.chk{list-style:none;margin:0;padding:0}
+.chk li{border-bottom:1px solid var(--line)}
+.chk label{display:flex;gap:14px;align-items:flex-start;padding:12px 0;cursor:pointer;min-height:44px}
+.chk input{appearance:none;flex:none;width:24px;height:24px;border:1.5px solid #fff;border-radius:50%;margin:1px 0 0;display:grid;place-content:center;cursor:pointer}
+.chk input:checked{background:#fff}
+.chk input:checked::after{content:"";width:8px;height:8px;border-radius:50%;background:#120802}
+.chk input:checked+span{color:var(--soft);text-decoration:line-through}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px 48px}
+h2.s{font-size:clamp(28px,5vw,44px);margin:36px 0 12px}
+.roles>div{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.roles .num{font-size:44px}
+</style>
+
+<section class="pg" id="p-vorbereitung">
+  <div class="wrap">
+    <p class="kicker">Bevor es losgeht</p>
+    <h2 class="t">Vorbereitung</h2>
+    <div class="two">
+      <div><h2 class="s" style="margin-top:0">Besorgen</h2><ul class="chk" id="buy"></ul></div>
+      <div><h2 class="s" style="margin-top:0">Am Vorabend</h2><ul class="chk" id="eve"></ul></div>
+    </div>
+    <h2 class="s">Rollen</h2>
+    <p style="color:var(--soft);max-width:60ch">Wie in einem echten Kurs: Jeder hat einen Job, und zur Halbzeit beim Hopfenkochen wird getauscht.</p>
+    <div class="roles rule" id="roles"></div>
+    <h2 class="s">Spielregeln</h2>
+    <div class="list rule" id="rules"></div>
+    <h2 class="s">Der Brauergruß</h2>
+    <p style="max-width:60ch;color:var(--soft)">Seit Jahrhunderten grüßen sich Brauer damit. Sprecht ihn zum Start und beim Anstellen der Hefe:</p>
+    <p class="num" style="font-size:clamp(30px,6vw,56px);line-height:1;margin:10px 0 0">Gott gib Glück und Segen drein.</p>
+    <div class="cta"><button class="solid" data-go="stationen">Start: Station 1</button></div>
+  </div>
+</section>
+
+<style>
+.sthd{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:flex-end;justify-content:space-between}
+.time{font-size:clamp(80px,22vw,240px)}
+.dots{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 14px;margin-bottom:6px}
+.dots button{flex:none;scroll-snap-align:start;min-width:44px;padding:0 12px;border-color:var(--line);font-size:14px}
+.dots button.on{background:#fff;color:#120802;border-color:#fff}
+.dots button.done{border-color:var(--hop)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 0;border-top:1.5px solid #fff;border-bottom:1px solid var(--line)}
+.clock{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:800;font-size:clamp(36px,7vw,56px);font-variant-numeric:tabular-nums;margin-right:auto}
+.clock.run{color:var(--hop)}.clock.over{color:#ff8a5c}
+.lead{font-size:clamp(19px,2.4vw,23px);max-width:58ch;margin:18px 0 6px}
+.hl{color:var(--amber);font-weight:600;margin:0 0 6px}
+.blk{padding:20px 0;border-bottom:1px solid var(--line)}
+.blk h3{display:flex;gap:10px;align-items:baseline}
+.blk h3 sup{font-size:13px;color:var(--soft);font-weight:500}
+.blk p,.blk li{color:var(--soft)}.blk b{color:#fff}
+.warn{color:#ffb48f!important;font-weight:600}
+.blk .beer,.beer{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:800;font-size:clamp(26px,4.5vw,40px);line-height:1;margin:4px 0 10px;color:#fff}
+.log{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.log input{font:inherit;font-size:18px;width:110px;min-height:44px;background:transparent;color:#fff;border:0;border-bottom:1.5px solid #fff;padding:0 4px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pills button{min-height:40px;padding:0 14px;font-size:15px;border-color:var(--line)}
+.pills button.on{background:#fff;color:#120802;border-color:#fff}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:26px}
+.who{display:none;color:var(--amber);font-weight:600;font-size:14px;margin:18px 0 8px}
+@media(min-width:1000px){
+  body{font-size:18px}
+  .wrap{max-width:1500px;padding:0 40px}
+  .time{font-size:clamp(90px,11vw,170px)}
+  .sthd,#title{display:inline-block;vertical-align:baseline}
+  #title{margin-left:28px}
+  .lead{max-width:none;font-size:24px}
+  .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 56px;align-items:start}
+  .colA{position:sticky;top:72px}
+  .who{display:block}
+  .colB .blk.first{border-top:1.5px solid #fff}
+  .clock{font-size:64px}
+  .chk label{font-size:20px}
+  .facts>div{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+</style>
+
+<section class="pg" id="p-stationen">
+  <div class="wrap">
+    <div class="dots" id="dots"></div>
+    <div class="sthd">
+      <div><p class="kicker" id="when"></p><h2 class="time" id="stime"></h2></div>
+    </div>
+    <h2 style="font-size:clamp(30px,6vw,56px);margin:6px 0 18px" id="title"></h2>
+    <p class="lead" id="lead"></p>
+    <p class="hl" id="hl"></p>
+    <div class="split">
+      <div class="colA">
+        <p class="who">Am Herd</p>
+        <div class="bar">
+          <span class="clock" id="clock">0:00</span>
+          <button class="solid" id="tgo">Timer starten</button>
+          <button id="treset">Reset</button>
+          <button id="speak">▶ Vorlesen</button>
+        </div>
+        <div class="blk"><h3><sup>A</sup>Was wir jetzt tun</h3><ul class="chk" id="steps"></ul><p class="warn" id="warn"></p><div id="logbox"></div></div>
+      </div>
+      <div class="colB">
+        <p class="who">Daneben</p>
+        <div class="blk first"><h3><sup>B</sup>Was wäre, wenn …</h3><div id="whatif"></div></div>
+        <div class="blk"><h3><sup>C</sup>Probieren</h3><div id="taste"></div></div>
+        <div class="blk"><h3><sup>D</sup>Mitmachen</h3><div id="act"></div></div>
+      </div>
+    </div>
+    <div class="nav"><button id="prev">← Zurück</button><button class="solid" id="next">Weiter →</button></div>
+  </div>
+</section>
+
+<section class="pg" id="p-verkostung">
+  <div class="wrap">
+    <p class="kicker">Neun Biere, eine Rangliste</p>
+    <h2 class="t">Verkostung</h2>
+    <div class="list rule" id="tastelist"></div>
+    <h2 class="s">So verkostet ein Profi</h2>
+    <div class="list rule">
+      <div><h3>1 · Ansehen</h3><p>Glas gegen das Licht halten: Farbe, Klarheit, Schaum.</p></div>
+      <div><h3>2 · Riechen</h3><p>Kurz schwenken, dann zweimal kurz schnuppern. Der erste Eindruck zählt.</p></div>
+      <div><h3>3 · Schmecken</h3><p>Einen Schluck im Mund verteilen: süß, bitter, malzig, fruchtig?</p></div>
+      <div><h3>4 · Nachklang</h3><p>Schlucken und warten. Wie lange bleibt die Bittere?</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.q{padding:18px 0;border-bottom:1px solid var(--line)}
+.q .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.q button.right{background:var(--hop);color:#120802;border-color:var(--hop)}
+.q button.wrong{border-color:#ff8a5c;color:#ff8a5c}
+.q .why{color:var(--soft);margin-top:10px}
+.score{font-size:clamp(56px,13vw,120px)}
+</style>
+<section class="pg" id="p-quiz">
+  <div class="wrap">
+    <p class="kicker">Für die 90 Minuten Hopfenkochen</p>
+    <h2 class="t">Bier-Quiz</h2>
+    <div class="rule" id="quiz"></div>
+    <div class="facts"><div><span class="num score" id="score">0/0</span><p>Richtige Antworten. Wer verliert, schrubbt den Topf.</p></div></div>
+    <div class="cta"><button id="qreset">Quiz neu starten</button></div>
+  </div>
+</section>
+
+<section class="pg" id="p-bottle-art">
+  <div class="wrap">
+    <p class="kicker">Schwarz, weiß, euer Stil</p>
+    <h2 class="t">Bottle Art</h2>
+    <div class="list rule">
+      <div><h3>Runde 1 · Signature-Look</h3><p>Während der Maltoserast. Jeder skizziert sein Muster mit Bleistift auf Papier: Linien, Raster, Wellen, Schrift. Dann die erste Flasche.</p></div>
+      <div><h3>Runde 2 · Feinschliff</h3><p>Während des Hopfenkochens werden die restlichen Flaschen fertig.</p></div>
+      <div><h3>Idee · Eine Serie</h3><p>Jede Flasche bekommt ein Element des Bier-Namens, oder Schwarz und Weiß wechseln sich ab wie ein Schachbrett im Kasten.</p></div>
+      <div><h3>Damit es hält</h3><p>Flaschen sauber und trocken. Nur außen malen, den oberen Rand und den Bügel frei lassen. 24 Stunden trocknen lassen. Beim Abfüllen nur innen heiß ausspülen, außen nicht schrubben.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pg" id="p-danach">
+  <div class="wrap">
+    <p class="kicker">Nach dem Brautag</p>
+    <h2 class="t">8 Wochen</h2>
+    <div class="rule facts" id="after"></div>
+  </div>
+</section>
+
+<script>
+{
+const PAGES=[["start","Start","Das Bier in Zahlen"],["vorbereitung","Vorbereitung","Besorgen, Rollen, Regeln"],["stationen","Stationen","Zehn Schritte zum Pils"],["verkostung","Verkostung","Neun Biere bewerten"],["quiz","Quiz","Für die Wartezeit"],["bottle-art","Bottle Art","Flaschen mit Signature-Look"],["danach","Danach","Gären, abfüllen, trinken"]];
+const FACTS=[["920 g","Pilsner Malz","Das ganze Malz für ca. 4,5 Liter. Fast alles, was das Bier an Farbe, Zucker und Körper hat, steckt da drin."],["4","Zutaten","Wasser, Malz, Hopfen, Hefe. Mehr nicht."],["64 °C","Die wichtigste Zahl","Bei dieser Temperatur entsteht der Zucker, aus dem später Alkohol wird."],["90","Minuten Kochen","Hopfen in zwei Gaben: früh für die Bittere, spät für den Duft."],["1842","Das erste Pils","In Pilsen gebraut. Seitdem ist es das meistgetrunkene Bier der Welt."]];
+const BUY=["Malz, Hopfen, Hefe, Gärröhrchen, Thermometer (bestellt)","Lebensmittelechter Eimer, Abdeckung: Frischhaltefolie und Gummiband oder ein großer Deckel","Trichter","Spülhandschuhe zum Läutern","Kleine Probiergläser, Brezeln oder Brot","Stift und Klebeband","Acrylstifte Schwarz und Weiß (hast du)","Optional: Jodtinktur oder Betaisodona aus der Apotheke","Station 1: weiches stilles Mineralwasser","Station 2: Schwarzbier oder Münchner Dunkel","Station 3: Hefeweizen","Station 4: alkoholfreies Pils","Station 5: Märzen oder Festbier","Station 7: Kellerbier","Station 8: IPA","Station 9: Kölsch oder Alt","Station 10: zwei Pils, ein herbes und ein mildes"];
+const EVE=["Hefe in den Kühlschrank","Eis machen","Geschirrtuch ohne Waschmittel auskochen","Thermometer testen: Eiswasser ≈ 0 °C, kochendes Wasser ≈ 100 °C","Hopfen abwiegen, Alpha-Wert notieren","Verkostungsbiere kalt stellen","Diese Seite aufs Handy, Ton an"];
+const ROLES=[["Braumeister","Hat den Plan im Blick, liest die Ansage vor und gibt das Startsignal für jede Station."],["Rührmeister","Rührt, misst und meldet die Temperatur. Trägt sie ins Brauprotokoll ein."],["Sommelier","Schenkt die Probe ein, moderiert die Verkostung und notiert die Noten."],["Tausch","Zur Halbzeit beim Hopfenkochen wechseln die Rollen."]];
+const RULES=[["0,1 l pro Probe","Eine Flasche reicht für beide. Der Rest kommt abends dran."],["Wer Heißes trägt, hat gerade nichts getrunken","Läutern, Umfüllen und das Eisbad sind Arbeit mit 5 l fast kochender Flüssigkeit."],["Ab dem Kühlen ist Hygiene Pflicht","Alles, was die Würze berührt, vorher abkochen."],["Wasser und Brot","Zwischen den Proben. Neutralisiert den Gaumen."],["Handy gehört zum Team","Timer laufen lassen, Vorlesen nutzen, Fotos machen."]];
+const AFTER=[["1–2","Tage","Das Gärröhrchen blubbert oder die Folie wölbt sich. Eimer kühl stellen und geschlossen lassen."],["10–14","Tage","Fertig, wenn 3 Tage lang keine Bläschen mehr kommen. Lieber ein paar Tage länger warten."],["2–3","Tage kalt","Eimer möglichst kalt stellen, damit sich die Hefe absetzt."],["25 g","Zucker","Beim Abfüllen in 50 ml Wasser aufkochen, abkühlen lassen und unterrühren. Eine PET-Testflasche mit abfüllen."],["1","Woche warm","Bei 18–20 °C in einer geschlossenen Kiste nachgären lassen. Ist die PET-Flasche hart, geht es weiter."],["4–5","Wochen kalt","Reifen und klar werden lassen."],["8","Wochen","Große Verkostung: euer Pils gegen die zwei Pils vom Brautag."]];
+const AROMA=["Brot","Karamell","Kaffee","Banane","Nelke","Zitrus","Kräuter","Blumig","Harzig","Hefig","Herb","Süß","Trocken","Vollmundig"];
+const S=[
+{t:"10:00",n:"Ankommen",m:30,o:"Willkommen! Erst putzen und abwiegen, dann gekocht. Verteilt die Rollen. In 30 Minuten steht alles bereit.",h:"Malz kauen, Hopfen riechen",
+ s:["Arbeitsfläche frei räumen, Töpfe und Löffel spülen","Malz abwiegen: 920 g","Hopfen in vier Schälchen teilen (je Topf Bitter und Aroma)","Geschirrtuch, Eis und Handschuhe bereitlegen","Brauergruß sprechen"],
+ w:"<p>Bier besteht zu über 90 % aus Wasser. In Pilsen ist es sehr weich, deshalb ist das Pilsner dort so mild und hell. Dortmund und Burton haben hartes Wasser, daraus wurden kräftige Biere wie das Export oder das Pale Ale.</p>",
+ b:"Wasser-Duell",bd:"Leitungswasser gegen sehr weiches Mineralwasser. Schmeckt ihr den Unterschied?",
+ a:"<p><b>Rohstoffe mit allen Sinnen:</b> Ein paar Malzkörner kauen. Sie schmecken nach Getreide und leicht süß. Dann ein Hopfenpellet zwischen den Fingern zerreiben und daran riechen.</p>"},
+{t:"10:30",n:"Einmaischen",m:15,o:"Jetzt beginnt das Brauen: Malz und warmes Wasser werden zur Maische. Einer rührt, einer misst. Ab jetzt wird der Löffel nicht mehr weggelegt.",h:"Das Malz fällt ins Wasser und es riecht nach Müsli",
+ s:["3,6 l Wasser im 5-l-Topf auf 50 °C erhitzen","Malz langsam einrühren, keine Klumpen","Ständig rühren und dabei den Topfboden berühren","Auf 55 °C weiterheizen"],
+ w:"<p>Malz ist gekeimtes und dann getrocknetes Getreide. Das Trocknen heißt <b>Darren</b>, und die Temperatur bestimmt die Farbe:</p><p>Bei ca. 80 °C entsteht helles Pilsner Malz, also unser Bier. Bei ca. 100 °C entsteht Münchner Malz, bernsteinfarben und malzig. Geröstet wie Kaffee wird es Röstmalz, damit wird Bier fast schwarz.</p><p>Früher gab es an der Luft getrocknetes Malz. Heute wird praktisch alles gedarrt, nur unterschiedlich heiß.</p>",
+ b:"Schwarzbier oder Dunkel",bd:"Zum Beispiel Köstritzer Schwarzbier oder Augustiner Dunkel. Die Röstaromen nach Kaffee und Schokolade kommen nur vom Malz.",
+ a:"<p><b>Farbe raten:</b> Wie viel Röstmalz steckt wohl im Schwarzbier? Meist nur wenige Prozent, der Rest ist helles Malz.</p>"},
+{t:"10:50",n:"Eiweißrast",m:15,c:55,o:"Erste Rast: 15 Minuten bei 55 °C. Deckel drauf, Handtücher drum, durchatmen.",h:"Der erste Schaumtest",
+ s:["Bei 55 °C vom Herd, Deckel und Handtücher","Nach 7 Minuten umrühren und messen, unter 52 °C kurz nachheizen","Danach unter Rühren auf 64 °C"],
+ w:"<p>Bei 55 °C werden Eiweiße zerlegt. Das hilft dem Schaum und verhindert später Trübung. Mit viel Weizen oder Hafer wäre mehr Eiweiß im Spiel. Dann wird das Bier vollmundig und naturtrüb wie ein Weißbier.</p>",
+ b:"Hefeweizen",bd:"Zum Beispiel Weihenstephaner oder Erdinger. Banane und Nelke kommen nicht vom Weizen, sondern von der Weizenbierhefe.",
+ a:"<p><b>Schaumtest:</b> Weizen und später Pils gleich kräftig einschenken und mit der Stoppuhr messen, wie lange der Schaum steht.</p>"},
+{t:"11:15",n:"Maltoserast",m:40,c:64,o:"Die lange Rast: 40 Minuten bei 64 °C. Hier entsteht der Zucker für den Alkohol. Zeit für die Süße-Probe und die erste Runde Bottle Art.",h:"Süße-Probe und Bottle Art, Runde 1",
+ s:["Bei 64 °C vom Herd, Deckel und Handtücher","Alle 10 Minuten umrühren und messen","Unter 61 °C kurz nachheizen","Nach 40 Minuten unter Rühren auf 72 °C"],
+ w:"<p>Jetzt wandelt die Beta-Amylase Stärke in Malzzucker um, das Futter der Hefe. Eine lange Maltoserast ergibt ein trockenes, schlankes Bier mit mehr Alkohol, genau richtig für ein Pils.</p><p>Alkoholfreies Bier entsteht meist andersherum: Der Alkohol wird nachträglich entzogen, oder eine spezielle Hefe vergärt den Malzzucker gar nicht erst.</p>",
+ b:"Alkoholfreies Pils",bd:"Zum Beispiel Krombacher 0,0 % oder Bitburger 0,0 %. Fehlt euch etwas? Meist der Körper.",
+ a:"<p><b>Süße-Probe:</b> Mit einem Löffel etwas Flüssigkeit vom Rand nehmen, abkühlen lassen und probieren. Nach der nächsten Rast vergleichen.</p><p><b>Bottle Art, Runde 1:</b> Muster auf Papier skizzieren, dann die erste Flasche bemalen.</p>"},
+{t:"12:05",n:"Verzuckerung",m:20,c:72,o:"Zweite Zuckerstufe bei 72 °C. Jetzt entsteht der Körper, das, was ein Bier vollmundig macht.",h:"Jodprobe: Farbumschlag live",
+ s:["Bei 72 °C vom Herd, Deckel und Handtücher","Nach 10 Minuten umrühren und messen","Nach 20 Minuten unter Rühren auf 78 °C"],
+ w:"<p>Die Alpha-Amylase macht aus Stärke Zucker, den die Hefe nicht vergären kann. Der bleibt im Bier und gibt Körper und Süße. Wer hier länger rastet, bekommt ein vollmundiges, malziges Bier.</p>",
+ b:"Märzen oder Festbier",bd:"Zum Beispiel ein Oktoberfest-Märzen. Vergleicht den Körper mit dem Alkoholfreien von vorhin.",
+ a:"<p><b>Jodprobe (optional):</b> Einen Teelöffel Würze auf einen weißen Teller, einen Tropfen Jodtinktur oder Betaisodona daneben, zusammenlaufen lassen. Blau-schwarz heißt, es ist noch Stärke drin, also länger rasten. Braun-gelb heißt, alles ist verzuckert. Die Probe danach wegwerfen, nie zurück in den Topf.</p>"},
+{t:"12:35",n:"Abmaischen",m:20,c:78,o:"Letzte Rast bei 78 °C. Danach wird es heiß und handfest, also jetzt in Ruhe die Handgriffe fürs Läutern absprechen.",h:"Briefing fürs Läutern",
+ s:["Bei 78 °C vom Herd, Deckel drauf","Nebenbei 3,15 l Nachguss im 4-l-Topf auf 78 °C","Sieb mit Geschirrtuch auf den Eimer setzen","Handschuhe an, rutschfeste Unterlage unter den Eimer"],
+ w:"<p>Bei 78 °C hören die Enzyme auf zu arbeiten, der Zucker wird „eingefroren“. Viel heißer sollte es nicht werden, sonst lösen sich herbe Gerbstoffe aus den Malzschalen.</p>",
+ b:"Pause",bd:"Hier wird nichts probiert. Gleich kommt das Läutern mit 5 l heißer Maische.",
+ a:"<p><b>Briefing:</b> Einer hält das Sieb, einer gießt. Wer übernimmt was? Laut absprechen, wie ein Team im OP.</p>"},
+{t:"12:55",n:"Läutern",m:20,o:"Jetzt trennen wir Flüssigkeit und Malz. Langsam gießen, ruhig arbeiten, Handschuhe an.",h:"Die erste goldene Vorderwürze",
+ s:["Maische langsam ins Tuch im Sieb gießen","Abtropfen lassen","Mit dem 78 °C heißen Nachguss langsam übergießen","Tuch zubinden und vorsichtig ausdrücken"],
+ w:"<p>Die Malzschalen im Tuch wirken wie ein Filter. Durch Absetzen und Kaltlagern wird unser Pils trotzdem schön klar. Lässt man die Trübstoffe bewusst drin und trinkt das Bier jung, wird es ein Kellerbier.</p>",
+ b:"Kellerbier",bd:"Naturtrüb, mild und hefig, zum Beispiel ein fränkisches Zwickl.",
+ a:"<p><b>Treber probieren:</b> Die ausgelaugten Malzreste schmecken nur noch nach Getreide, der Zucker ist jetzt in der Würze. Nicht wegwerfen: 250 g Treber in einen normalen Brotteig ergeben Treberbrot.</p>"},
+{t:"13:15",n:"Hopfenkochen",m:90,o:"Der Höhepunkt am Herd: 90 Minuten in zwei Töpfen, Hopfen in zwei Gaben. Gleich duftet die ganze Küche nach Bier. Zur Halbzeit Rollen tauschen.",h:"Hopfengabe, Quiz und Bottle Art, Runde 2",
+ s:["Vorderwürze auf 5-l- und 4-l-Topf aufteilen, je höchstens zwei Drittel voll","Beide sprudelnd kochen, erst dann den Timer starten","Minute 0: Bitterhopfen halbe-halbe in beide Töpfe","Minute 45: Rollen tauschen","Minute 80: Aromahopfen halbe-halbe in beide Töpfe"],
+ x:"Würze kocht gerne über. Beim Aufkochen am Topf bleiben und die Hitze kurz runterdrehen, wenn Schaum hochsteigt.",
+ w:"<p>Je länger Hopfen kocht, desto mehr Bittere gibt er ab und desto mehr Aroma verdampft. Gibt man nach dem Kochen und sogar während der Gärung noch Hopfen dazu (Kalthopfung), entsteht ein India Pale Ale voller Frucht.</p>",
+ b:"IPA",bd:"Riecht ihr Zitrus oder Mango? Das sind Hopfenaromen, keine Fruchtzusätze.",
+ a:"<p><b>Hopfentee:</b> 1 übriges Pellet 5 Minuten in heißem Wasser ziehen lassen und probieren. So schmeckt Hopfen pur.</p><p><b>Bier-Quiz</b> und <b>Bottle Art, Runde 2</b>: beide im Menü.</p>"},
+{t:"15:15",n:"Kühlen",m:30,o:"Schnell runter mit der Temperatur. Ab jetzt ist jede Berührung eine Hygienefrage.",h:"Bier vor der Gärung probieren",
+ s:["Beide Töpfe mit Deckel ins Eiswasser","Eiswasser nachfüllen, wenn es warm wird","Eimer, Sieb, Kelle und Gärröhrchen abkochen oder heiß ausspülen","Ziel: ca. 12–15 °C"],
+ x:"Die Töpfe sind schwer und heiß. Zu zweit tragen und das Spülbecken vorher leer räumen.",
+ w:"<p>Mit obergäriger Hefe dürften wir schon bei 18–20 °C anstellen, dann würde es ein Kölsch oder Alt. Unsere untergärige Pilshefe mag es kühler.</p>",
+ b:"Kölsch oder Alt",bd:"Beide obergärig und trotzdem mild. Das Kölsch ist der hellste Verwandte eures Pils.",
+ a:"<p><b>Würze probieren:</b> Mit einem abgekochten Löffel. So schmeckt Bier vor der Gärung: süß, bitter und ohne Alkohol.</p>"},
+{t:"15:45",n:"Anstellen",m:20,o:"Finale: Die Hefe kommt rein. Ab jetzt arbeitet sie, nicht mehr wir. Zum Abschluss der Brauergruß, die Taufe und das Pils-Duell.",h:"Taufe und blindes Pils-Duell",
+ s:["Würze 15 Minuten absetzen lassen, Bodensatz im Topf lassen","Durchs feine Sieb in den Eimer umfüllen","Kräftig belüften: zwischen Eimer und Topf hin- und hergießen","Hefe aufstreuen","Abdecken: Gärröhrchen, Folie mit Gummiband oder Deckel","Eimer an den kühlen Ort","Brauergruß, dann aufräumen"],
+ w:"<p>Die Hefe braucht am Anfang Sauerstoff, um sich zu vermehren, darum belüften wir jetzt kräftig. Später ist Sauerstoff schlecht, weil das Bier sonst alt schmeckt.</p>",
+ b:"Pils-Duell, blind",bd:"Ein herbes Pils (z. B. Jever) gegen ein mildes (z. B. Pilsner Urquell). Einer schenkt verdeckt ein, der andere rät. In welche Richtung soll euer Pils gehen?",
+ a:"<p><b>Taufe:</b> Gebt eurem Bier einen Namen und schreibt ihn mit Datum auf den Eimer.</p>"}
+];
+const Q=[["Seit wann gibt es das Reinheitsgebot?",["1516","1842","1906"],0,"Erlassen 1516 in Bayern."],["Welche Zutat fehlte 1516 im Reinheitsgebot?",["Hopfen","Hefe","Malz"],1,"Die Hefe kannte man noch nicht. Gegoren hat es trotzdem."],["Mit welcher Pflanze ist Hopfen verwandt?",["Hanf","Weizen","Efeu"],0,"Beide gehören zu den Hanfgewächsen."],["Wo wurde das erste Pils gebraut?",["Pilsen","Pilsum","Dortmund"],0,"1842 im böhmischen Pilsen."],["Was passiert bei 64 °C in der Maische?",["Eiweiß zerfällt","Zucker entsteht","Hopfen wirkt"],1,"Die Beta-Amylase macht aus Stärke vergärbaren Zucker."],["Woher kommt das Bananenaroma im Weizen?",["Vom Weizen","Von der Hefe","Vom Hopfen"],1,"Die Weizenbierhefe bildet Banane und Nelke."],["Was macht späte Hopfengabe?",["Mehr Bittere","Mehr Aroma","Mehr Alkohol"],1,"Spät gekocht bleibt der Duft im Bier."],["Warum wird beim Anstellen belüftet?",["Für den Schaum","Für die Hefe","Gegen Keime"],1,"Die Hefe braucht am Anfang Sauerstoff zum Vermehren."]];
+
+const $=id=>document.getElementById(id);
+const st={i:0,done:{},end:null,left:null,ti:0,rang:0,r:{},ar:{},tp:{},q:{}};
+function save(){try{localStorage.setItem('brautag2',JSON.stringify(st))}catch(e){}}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+let audio;
+
+$('menulist').innerHTML=PAGES.map((p,k)=>`<li><a href="#${p[0]}"><sup>${k+1}</sup><b>${p[1]}</b><span>${p[2]}</span></a></li>`).join('');
+$('startfacts').innerHTML=FACTS.map(f=>`<div><span class="num">${f[0]}</span><div><h3>${f[1]}</h3><p>${f[2]}</p></div></div>`).join('');
+$('after').innerHTML=AFTER.map(f=>`<div><span class="num">${f[0]}</span><div><h3>${f[1]}</h3><p>${f[2]}</p></div></div>`).join('');
+$('roles').innerHTML=ROLES.map((r,k)=>`<div><span class="num">${k+1}</span><div><h3>${r[0]}</h3><p style="color:var(--soft);margin:0">${r[1]}</p></div></div>`).join('');
+$('rules').innerHTML=RULES.map(r=>`<div><h3>${r[0]}</h3><p>${r[1]}</p></div>`).join('');
+function chk(id,arr,key){$(id).innerHTML=arr.map((t,j)=>`<li><label><input type="checkbox" data-k="${key}${j}" ${st.done[key+j]?'checked':''}><span>${t}</span></label></li>`).join('')}
+
+function route(){
+  const h=(location.hash||'#start').slice(1),p=PAGES.some(x=>x[0]===h)?h:'start';
+  document.querySelectorAll('.pg').forEach(s=>s.classList.toggle('on',s.id==='p-'+p));
+  $('sub').textContent=PAGES.find(x=>x[0]===p)[1];
+  document.body.classList.remove('open');$('burger').setAttribute('aria-expanded','false');
+  if(p==='verkostung')tasteList();
+  scrollTo({top:0});
+}
+$('burger').addEventListener('click',()=>{const o=document.body.classList.toggle('open');$('burger').setAttribute('aria-expanded',o)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)location.hash=b.dataset.go});
+addEventListener('hashchange',route);
+
+function fmt(ms){const neg=ms<0;ms=Math.abs(ms);const s=Math.round(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (neg?'+':'')+(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')}
+function show(){
+  stopSpeak();
+  const x=S[st.i];
+  $('dots').innerHTML=S.map((s,k)=>`<button data-k="${k}" class="${k===st.i?'on':''} ${s.s.every((_,j)=>st.done['s'+k+'-'+j])?'done':''}" aria-label="Station ${k+1}: ${s.n}">${k+1}</button>`).join('');
+  $('dots').querySelector('.on')?.scrollIntoView({block:'nearest',inline:'nearest'});
+  $('when').textContent=`Station ${st.i+1} von ${S.length} · ${x.m} Minuten`;
+  $('stime').textContent=x.t;$('title').textContent=x.n;
+  $('lead').textContent=x.o;$('hl').textContent='Highlight: '+x.h;
+  chk('steps',x.s,'s'+st.i+'-');
+  $('warn').textContent=x.x||'';
+  $('logbox').innerHTML=x.c?`<div class="log"><span>Brauprotokoll: gemessen</span><input id="tp" type="number" inputmode="decimal" step="0.5" aria-label="Gemessene Temperatur" value="${esc(st.tp[st.i]??'')}"><span>°C (Soll ${x.c} °C)</span></div>`:'';
+  $('whatif').innerHTML=x.w;
+  const rate=x.b==='Pause'?'':`<div class="pills">${[1,2,3,4,5].map(n=>`<button data-r="${n}" class="${(st.r[st.i]||0)>=n?'on':''}" aria-label="${n} von 5">${n}</button>`).join('')}</div><p style="margin-top:12px">Was schmeckt ihr?</p><div class="pills">${AROMA.map(a=>`<button data-a="${a}" class="${(st.ar[st.i]||[]).includes(a)?'on':''}">${a}</button>`).join('')}</div>`;
+  $('taste').innerHTML=`<p class="beer">${x.b}</p><p>${x.bd}</p>${rate}`;
+  $('act').innerHTML=x.a;
+  $('prev').disabled=st.i===0;
+  $('next').textContent=st.i===S.length-1?'Zur Verkostung →':'Weiter →';
+  tick();
+}
+function tick(){
+  const c=$('clock'),x=S[st.i];let ms;
+  if(st.end&&st.ti===st.i){ms=st.end-Date.now();c.className='clock '+(ms<0?'over':'run');$('tgo').textContent='Pause'}
+  else{const p=st.left!=null&&st.ti===st.i;ms=p?st.left:x.m*60000;c.className='clock';$('tgo').textContent=p?'Weiter':'Timer starten'}
+  c.textContent=fmt(ms);
+  if(st.end&&ms<=0&&!st.rang){st.rang=1;gong();save()}
+}
+function gong(){try{if(!audio)return;[0,.5,1].forEach(d=>{const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=660;o.connect(g);g.connect(audio.destination);g.gain.setValueAtTime(.3,audio.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+d+.45);o.start(audio.currentTime+d);o.stop(audio.currentTime+d+.5)})}catch(e){}
+  say(`Zeit ist um. ${S[st.ti].n} ist fertig.`)}
+const syn=window.speechSynthesis;
+function voice(){return syn?.getVoices().find(v=>/^de/i.test(v.lang))}
+function say(t,end){if(!syn||!window.SpeechSynthesisUtterance)return;const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';const v=voice();if(v)u.voice=v;u.rate=.95;if(end)u.onend=end;syn.speak(u)}
+function stopSpeak(){try{syn&&syn.cancel()}catch(e){}if($('speak'))$('speak').textContent='▶ Vorlesen'}
+$('speak').addEventListener('click',()=>{
+  if(!syn||!window.SpeechSynthesisUtterance){$('speak').textContent='Vorlesen geht hier nicht';return}
+  if(syn.speaking){stopSpeak();return}
+  const x=S[st.i],txt=el=>el.innerText.replace(/\s+/g,' ').trim();
+  const parts=[`Station ${st.i+1}: ${x.n}.`,x.o,'Was wir jetzt tun.',...x.s.map(s=>s+'.'),x.x||'','Was wäre, wenn.',txt($('whatif')),'Probieren: '+x.b+'. '+x.bd,'Mitmachen.',txt($('act'))].filter(Boolean);
+  parts.forEach((p,k)=>say(p,k===parts.length-1?stopSpeak:null));
+  $('speak').textContent='■ Stopp';
+});
+$('tgo').addEventListener('click',()=>{
+  try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume()}catch(e){}
+  if(st.end&&st.ti===st.i){st.left=st.end-Date.now();st.end=null}
+  else{const base=(st.left!=null&&st.ti===st.i)?st.left:S[st.i].m*60000;st.end=Date.now()+base;st.left=null;st.ti=st.i;st.rang=0}
+  save();tick();
+});
+$('treset').addEventListener('click',()=>{st.end=null;st.left=null;st.rang=0;save();tick()});
+$('dots').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){st.i=+b.dataset.k;save();show()}});
+$('prev').addEventListener('click',()=>{if(st.i>0){st.i--;save();show();scrollTo({top:0})}});
+$('next').addEventListener('click',()=>{if(st.i<S.length-1){st.i++;save();show();scrollTo({top:0})}else location.hash='verkostung'});
+document.addEventListener('change',e=>{const k=e.target.dataset?.k;if(k!=null){st.done[k]=e.target.checked;save();if(k[0]==='s')show()}});
+document.addEventListener('input',e=>{if(e.target.id==='tp'){st.tp[st.i]=e.target.value;save()}});
+$('taste').addEventListener('click',e=>{const r=e.target.closest('[data-r]'),a=e.target.closest('[data-a]');
+  if(r)st.r[st.i]=+r.dataset.r;
+  if(a){const l=st.ar[st.i]||[],v=a.dataset.a;st.ar[st.i]=l.includes(v)?l.filter(z=>z!==v):[...l,v]}
+  if(r||a){save();show()}});
+
+function tasteList(){
+  const rows=S.map((x,k)=>({k,n:x.b,v:st.r[k]||0,a:st.ar[k]||[]})).filter(o=>S[o.k].b!=='Pause').sort((a,b)=>b.v-a.v||a.k-b.k);
+  $('tastelist').innerHTML=rows.map(o=>`<div style="display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:14px;align-items:baseline"><span class="num" style="font-size:44px">${o.v||'–'}</span><div><h3>${o.n}</h3><p>Station ${o.k+1}${o.a.length?' · '+o.a.map(esc).join(', '):''}</p></div></div>`).join('');
+}
+function quiz(){
+  let right=0,ans=0;
+  $('quiz').innerHTML=Q.map((q,i)=>{const a=st.q[i];if(a!=null){ans++;if(a===q[2])right++}
+    return `<div class="q"><h3>${i+1}. ${q[0]}</h3><div class="opts">${q[1].map((o,j)=>`<button data-q="${i}" data-o="${j}" ${a!=null?'disabled':''} class="${a!=null&&j===q[2]?'right':a===j?'wrong':''}">${o}</button>`).join('')}</div>${a!=null?`<p class="why">${q[3]}</p>`:''}</div>`}).join('');
+  $('score').textContent=`${right}/${ans}`;
+}
+$('quiz').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b){st.q[b.dataset.q]=+b.dataset.o;save();quiz()}});
+$('qreset').addEventListener('click',()=>{st.q={};save();quiz()});
+
+function start(d){
+  let saved={};try{saved=JSON.parse(localStorage.getItem('brautag2')||'{}')}catch(e){}
+  Object.assign(st,saved,d||{});
+  chk('buy',BUY,'b');chk('eve',EVE,'e');
+  show();quiz();route();setInterval(tick,1000);
+}
+window.claude?.hot?.snapshot?.(()=>st);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
