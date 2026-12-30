@@ -169,6 +169,7 @@ h2.s{font-size:clamp(28px,5vw,44px);margin:36px 0 12px}
           <button class="solid" id="tgo">Timer starten</button>
           <button id="treset">Reset</button>
           <button id="speak">▶ Vorlesen</button>
+      <select id="vsel" aria-label="Stimme" style="font:inherit;font-size:15px;min-height:44px;border-radius:999px;border:1.5px solid #fff;background:#120802;color:#fff;padding:0 12px;max-width:100%"></select>
         </div>
         <div class="blk"><h3><sup>A</sup>Was wir jetzt tun</h3><ul class="chk" id="steps"></ul><p class="warn" id="warn"></p><div id="logbox"></div></div>
       </div>
@@ -359,8 +360,13 @@ function tick(){
 function gong(){try{if(!audio)return;[0,.5,1].forEach(d=>{const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=660;o.connect(g);g.connect(audio.destination);g.gain.setValueAtTime(.3,audio.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+d+.45);o.start(audio.currentTime+d);o.stop(audio.currentTime+d+.5)})}catch(e){}
   say(`Zeit ist um. ${S[st.ti].n} ist fertig.`)}
 const syn=window.speechSynthesis;
-function voice(){return syn?.getVoices().find(v=>/^de/i.test(v.lang))}
-function say(t,end){if(!syn||!window.SpeechSynthesisUtterance)return;const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';const v=voice();if(v)u.voice=v;u.rate=.95;if(end)u.onend=end;syn.speak(u)}
+function score(v){const n=v.name;let s=0;if(/natural|neural|online/i.test(n))s+=50;if(/premium/i.test(n))s+=45;if(/enhanced|erweitert/i.test(n))s+=40;if(/google/i.test(n))s+=30;if(/anna|petra|katja|helena|markus|yannick|conrad|amala/i.test(n))s+=5;if(v.localService===false)s+=3;return s}
+function deVoices(){return (syn?.getVoices()||[]).filter(v=>/^de/i.test(v.lang)).sort((a,b)=>score(b)-score(a))}
+function voice(){const l=deVoices();return l.find(v=>v.name===st.voice)||l[0]}
+function fillVoices(){const l=deVoices(),s=$('vsel');if(!s)return;if(!l.length){s.style.display='none';return}s.style.display='';const cur=voice();s.innerHTML=l.map(v=>`<option ${cur&&v.name===cur.name?'selected':''}>${esc(v.name)}</option>`).join('')}
+if(syn){fillVoices();syn.onvoiceschanged=fillVoices}
+$('vsel').addEventListener('change',e=>{st.voice=e.target.value;save();stopSpeak();say('Hallo, so klinge ich.')});
+function say(t,end){if(!syn||!window.SpeechSynthesisUtterance)return;const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';const v=voice();if(v)u.voice=v;u.rate=1;u.pitch=1;if(end)u.onend=end;syn.speak(u)}
 function stopSpeak(){try{syn&&syn.cancel()}catch(e){}if($('speak'))$('speak').textContent='▶ Vorlesen'}
 $('speak').addEventListener('click',()=>{
   if(!syn||!window.SpeechSynthesisUtterance){$('speak').textContent='Vorlesen geht hier nicht';return}
