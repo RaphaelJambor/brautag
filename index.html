@@ -169,6 +169,7 @@ h2.s{font-size:clamp(28px,5vw,44px);margin:36px 0 12px}
           <button class="solid" id="tgo">Timer starten</button>
           <button id="treset">Reset</button>
           <button id="speak">▶ Vorlesen</button>
+      <button id="spause" style="display:none">❚❚ Pause</button>
       <select id="vsel" aria-label="Stimme" style="font:inherit;font-size:15px;min-height:44px;border-radius:999px;border:1.5px solid #fff;background:#120802;color:#fff;padding:0 12px;max-width:100%"></select>
         </div>
         <div class="blk"><h3><sup>A</sup>Was wir jetzt tun</h3><ul class="chk" id="steps"></ul><p class="warn" id="warn"></p><div id="logbox"></div></div>
@@ -367,15 +368,18 @@ function fillVoices(){const l=deVoices(),s=$('vsel');if(!s)return;if(!l.length){
 if(syn){fillVoices();syn.onvoiceschanged=fillVoices}
 $('vsel').addEventListener('change',e=>{st.voice=e.target.value;save();stopSpeak();say('Hallo, so klinge ich.')});
 function say(t,end){if(!syn||!window.SpeechSynthesisUtterance)return;const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';const v=voice();if(v)u.voice=v;u.rate=1;u.pitch=1;if(end)u.onend=end;syn.speak(u)}
-function stopSpeak(){try{syn&&syn.cancel()}catch(e){}if($('speak'))$('speak').textContent='▶ Vorlesen'}
+let SQ=[],qi=0,qrun=false,qpause=false,qt;
+function stopSpeak(){qrun=false;qpause=false;clearTimeout(qt);try{syn&&syn.cancel()}catch(e){}if($('speak'))$('speak').textContent='▶ Vorlesen';if($('spause')){$('spause').style.display='none';$('spause').textContent='❚❚ Pause'}}
+function next(){if(!qrun||qpause)return;if(qi>=SQ.length){stopSpeak();return}const t=SQ[qi];say(t,()=>{if(!qrun||qpause)return;qi++;qt=setTimeout(next,t.endsWith(':')||t.length<40?600:1000)})}
 $('speak').addEventListener('click',()=>{
   if(!syn||!window.SpeechSynthesisUtterance){$('speak').textContent='Vorlesen geht hier nicht';return}
-  if(syn.speaking){stopSpeak();return}
+  if(qrun){stopSpeak();return}
   const x=S[st.i],txt=el=>el.innerText.replace(/\s+/g,' ').trim();
   const parts=[`Station ${st.i+1}: ${x.n}.`,x.o,'Was wir jetzt tun.',...x.s.map(s=>s+'.'),x.x||'','Was wäre, wenn.',txt($('whatif')),'Probieren: '+x.b+'. '+x.bd,'Mitmachen.',txt($('act'))].filter(Boolean);
-  parts.forEach((p,k)=>say(p,k===parts.length-1?stopSpeak:null));
-  $('speak').textContent='■ Stopp';
+  SQ=parts.flatMap(p=>p.match(/[^.!?]+[.!?]*/g)||[p]).map(s=>s.trim()).filter(Boolean);qi=0;qrun=true;qpause=false;next();
+  $('speak').textContent='■ Stopp';$('spause').style.display='';
 });
+$('spause').addEventListener('click',()=>{if(!qrun)return;if(!qpause){qpause=true;clearTimeout(qt);try{syn.cancel()}catch(e){}$('spause').textContent='▶ Weiter'}else{qpause=false;$('spause').textContent='❚❚ Pause';next()}});
 $('tgo').addEventListener('click',()=>{
   try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume()}catch(e){}
   if(st.end&&st.ti===st.i){st.left=st.end-Date.now();st.end=null}
