@@ -95,7 +95,7 @@ h2.s{font-size:clamp(28px,5vw,44px);margin:36px 0 12px}
     <p class="kicker">Bevor es losgeht</p>
     <h2 class="t">Vorbereitung</h2>
     <div class="two">
-      <div><h2 class="s" style="margin-top:0">Besorgen</h2><ul class="chk" id="buy"></ul></div>
+      <div><h2 class="s" style="margin-top:0">Schon da</h2><ul class="chk" id="have"></ul><h2 class="s">Noch besorgen</h2><ul class="chk" id="buy"></ul></div>
       <div><h2 class="s" style="margin-top:0">Am Vorabend</h2><ul class="chk" id="eve"></ul></div>
     </div>
     <h2 class="s">Rollen</h2>
@@ -241,7 +241,8 @@ h2.s{font-size:clamp(28px,5vw,44px);margin:36px 0 12px}
 {
 const PAGES=[["start","Start","Das Bier in Zahlen"],["vorbereitung","Vorbereitung","Besorgen, Rollen, Regeln"],["stationen","Stationen","Zehn Schritte zum Pils"],["verkostung","Verkostung","Neun Biere bewerten"],["quiz","Quiz","Für die Wartezeit"],["bottle-art","Bottle Art","Flaschen mit Signature-Look"],["danach","Danach","Gären, abfüllen, trinken"]];
 const FACTS=[["920 g","Pilsner Malz","Das ganze Malz für ca. 4,5 Liter. Fast alles, was das Bier an Farbe, Zucker und Körper hat, steckt da drin."],["4","Zutaten","Wasser, Malz, Hopfen, Hefe. Mehr nicht."],["64 °C","Die wichtigste Zahl","Bei dieser Temperatur entsteht der Zucker, aus dem später Alkohol wird."],["14:30","bis 20:00","Gut fünf Stunden vom ersten Wasser bis zum Anstellen der Hefe. Ab ca. 19:45 noch Pils-Duell und kurz aufräumen."],["90","Minuten Kochen","Hopfen in zwei Gaben: früh für die Bittere, spät für den Duft."],["1842","Das erste Pils","In Pilsen gebraut. Seitdem ist es das meistgetrunkene Bier der Welt."]];
-const BUY=["Malz, Hopfen, Hefe, Gärröhrchen, Thermometer (bestellt)","Lebensmittelechter Eimer, Abdeckung: Frischhaltefolie und Gummiband oder ein großer Deckel","Trichter","Spülhandschuhe zum Läutern","Kleine Probiergläser, Brezeln oder Brot","Stift und Klebeband","Acrylstifte Schwarz und Weiß (hast du)","Optional: Jodtinktur oder Betaisodona aus der Apotheke","Station 1: weiches stilles Mineralwasser","Station 2: Schwarzbier oder Münchner Dunkel","Station 3: Hefeweizen","Station 4: alkoholfreies Pils","Station 5: Märzen oder Festbier","Station 7: Kellerbier","Station 8: IPA","Station 9: Kölsch oder Alt","Station 10: zwei Pils, ein herbes und ein mildes"];
+const HAVE=["Pilsner Malz, 1 kg geschrotet (Weyermann)","Hopfen: 30 g Hallertauer Perle, ca. 7,1 % Alpha","Hefe: Saflager W-34/70","Digitales Thermometer","Gärröhrchen mit Gummimuffe","Betaisodona-Lösung für die Jodprobe","Bügelflaschen (9 werden gebraucht)","Acrylstifte für Bottle Art","Eimer (lebensmittelecht)","Station 2: Köstritzer Schwarzbier","Station 3: Franziskaner Weissbier Naturtrüb","Station 4: Clausthaler Original","Station 5: Mönchshof Weihnachtsbier","Station 7: Störtebeker Keller-Bier 1402","Station 8: Störtebeker Pazifik-Ale","Station 9: Ritterguts Gose","Station 10: Störtebeker Pilsener und Pilsner Urquell"];
+const BUY=["Weiches stilles Mineralwasser (Station 1), die leere Flasche wird später die PET-Testflasche","Trichter","Frischhaltefolie und Gummiband als Eimerdeckel","Spülhandschuhe zum Läutern","Geschirrtuch (Baumwolle oder Leinen)","Eis, notfalls als Beutel aus Supermarkt oder Tankstelle","25 g Zucker","Kleine Probiergläser, Brezeln oder Brot","Stift und Klebeband"];
 const EVE=["Malz abwiegen (920 g) und Hopfen in vier Schälchen teilen","Töpfe, Löffel und Siebe spülen","Hefe in den Kühlschrank","Eis machen","Geschirrtuch ohne Waschmittel auskochen","Thermometer testen: Eiswasser ≈ 0 °C, kochendes Wasser ≈ 100 °C","Hopfen abwiegen, Alpha-Wert notieren","Verkostungsbiere kalt stellen","Diese Seite aufs Handy, Ton an"];
 const ROLES=[["Braumeister","Hat den Plan im Blick, liest die Ansage vor und gibt das Startsignal für jede Station."],["Rührmeister","Rührt, misst und meldet die Temperatur. Trägt sie ins Brauprotokoll ein."],["Sommelier","Schenkt die Probe ein, moderiert die Verkostung und notiert die Noten."],["Tausch","Zur Halbzeit beim Hopfenkochen wechseln die Rollen."]];
 const RULES=[["0,1 l pro Probe","Eine Flasche reicht für beide. Der Rest kommt abends dran."],["Wer Heißes trägt, hat gerade nichts getrunken","Läutern, Umfüllen und das Eisbad sind Arbeit mit 5 l fast kochender Flüssigkeit."],["Ab dem Kühlen ist Hygiene Pflicht","Alles, was die Würze berührt, vorher abkochen."],["Wasser und Brot","Zwischen den Proben. Neutralisiert den Gaumen."],["Handy gehört zum Team","Timer laufen lassen, Vorlesen nutzen, Fotos machen."]];
@@ -251,27 +252,27 @@ const S=[
 {t:"14:30",n:"Ankommen",m:15,o:"Willkommen! Als Erstes kommt das Wasser auf den Herd, dann wird begrüßt und die Rollen werden verteilt. In 15 Minuten wird eingemaischt.",h:"Malz kauen, Hopfen riechen",
  s:["Sofort: 3,6 l Wasser im 5-l-Topf auf den Herd, Ziel 50 °C","Rollen verteilen","Malz (920 g) und Hopfen (vier Schälchen) bereitstellen","Geschirrtuch, Eis und Handschuhe bereitlegen","Brauergruß sprechen"],
  w:"<p>Bier besteht zu über 90 % aus Wasser. In Pilsen ist es sehr weich, deshalb ist das Pilsner dort so mild und hell. Dortmund und Burton haben hartes Wasser, daraus wurden kräftige Biere wie das Export oder das Pale Ale.</p>",
- b:"Wasser-Duell",bd:"Leitungswasser gegen sehr weiches Mineralwasser. Schmeckt ihr den Unterschied?",
+ b:"Wasser-Duell",bd:"Leitungswasser gegen sehr weiches stilles Mineralwasser. Hartes Wasser schmeckt oft leicht kreidig oder mineralisch, weiches wirkt rund und neutral. Genau dieses weiche Wasser macht das Pilsner Urquell an Station 10 so mild.",
  a:"<p><b>Rohstoffe mit allen Sinnen:</b> Ein paar Malzkörner kauen. Sie schmecken nach Getreide und leicht süß. Dann ein Hopfenpellet zwischen den Fingern zerreiben und daran riechen.</p>"},
 {t:"14:45",n:"Einmaischen",m:10,o:"Jetzt beginnt das Brauen: Malz und warmes Wasser werden zur Maische. Einer rührt, einer misst. Ab jetzt wird der Löffel nicht mehr weggelegt.",h:"Das Malz fällt ins Wasser und es riecht nach Müsli",
  s:["Wasser hat 50 °C","Malz langsam einrühren, keine Klumpen","Ständig rühren und dabei den Topfboden berühren","Auf 55 °C weiterheizen"],
  w:"<p>Malz ist gekeimtes und dann getrocknetes Getreide. Das Trocknen heißt <b>Darren</b>, und die Temperatur bestimmt die Farbe:</p><p>Bei ca. 80 °C entsteht helles Pilsner Malz, also unser Bier. Bei ca. 100 °C entsteht Münchner Malz, bernsteinfarben und malzig. Geröstet wie Kaffee wird es Röstmalz, damit wird Bier fast schwarz.</p><p>Früher gab es an der Luft getrocknetes Malz. Heute wird praktisch alles gedarrt, nur unterschiedlich heiß.</p>",
- b:"Schwarzbier oder Dunkel",bd:"Zum Beispiel Köstritzer Schwarzbier oder Augustiner Dunkel. Die Röstaromen nach Kaffee und Schokolade kommen nur vom Malz.",
+ b:"Köstritzer Schwarzbier",bd:"Untergärig wie euer Pils und mit 4,8 % auch nicht stärker, trotz der Farbe. Die kommt allein vom Röstmalz. Achtet auf: Bitterschokolade, Röstkastanie, dunkles Brot, etwas dunklen Honig. Im Abgang herb mit zarten Röstaromen.",
  a:"<p><b>Farbe raten:</b> Wie viel Röstmalz steckt wohl im Schwarzbier? Meist nur wenige Prozent, der Rest ist helles Malz.</p>"},
 {t:"14:55",n:"Eiweißrast",m:10,c:55,o:"Erste Rast: 10 Minuten bei 55 °C. Deckel drauf, Handtücher drum, durchatmen.",h:"Der erste Schaumtest",
  s:["Bei 55 °C vom Herd, Deckel und Handtücher","Nach 5 Minuten umrühren und messen, unter 52 °C kurz nachheizen","Danach unter Rühren auf 64 °C"],
  w:"<p>Bei 55 °C werden Eiweiße zerlegt. Das hilft dem Schaum und verhindert später Trübung. Mit viel Weizen oder Hafer wäre mehr Eiweiß im Spiel. Dann wird das Bier vollmundig und naturtrüb wie ein Weißbier.</p>",
- b:"Hefeweizen",bd:"Zum Beispiel Weihenstephaner oder Erdinger. Banane und Nelke kommen nicht vom Weizen, sondern von der Weizenbierhefe.",
+ b:"Franziskaner Weissbier Naturtrüb",bd:"Obergärig, 5,0 %, mit viel Kohlensäure. Achtet auf: Banane, Nelke, etwas Zitrus und einen leicht süßen Abgang. Banane und Nelke kommen nicht vom Weizen, sondern von der Weizenbierhefe. Merkt euch das für Station 9.",
  a:"<p><b>Schaumtest:</b> Weizen und später Pils gleich kräftig einschenken und mit der Stoppuhr messen, wie lange der Schaum steht.</p>"},
 {t:"15:15",n:"Maltoserast",m:40,c:64,o:"Die lange Rast: 40 Minuten bei 64 °C. Hier entsteht der Zucker für den Alkohol. Zeit für die Süße-Probe und die erste Runde Bottle Art.",h:"Süße-Probe und Bottle Art, Runde 1",
  s:["Bei 64 °C vom Herd, Deckel und Handtücher","Alle 10 Minuten umrühren und messen","Unter 61 °C kurz nachheizen","Nach 40 Minuten unter Rühren auf 72 °C"],
  w:"<p>Jetzt wandelt die Beta-Amylase Stärke in Malzzucker um, das Futter der Hefe. Eine lange Maltoserast ergibt ein trockenes, schlankes Bier mit mehr Alkohol, genau richtig für ein Pils.</p><p>Alkoholfreies Bier entsteht meist andersherum: Der Alkohol wird nachträglich entzogen, oder eine spezielle Hefe vergärt den Malzzucker gar nicht erst.</p>",
- b:"Alkoholfreies Pils",bd:"Zum Beispiel Krombacher 0,0 % oder Bitburger 0,0 %. Fehlt euch etwas? Meist der Körper.",
+ b:"Clausthaler Original",bd:"Unter 0,5 % Alkohol, seit 1979. Das Besondere: Clausthaler wird nicht entalkoholisiert, sondern so gebraut, dass kaum vergärbarer Zucker entsteht. Also genau das Gegenteil von dem, was ihr gerade in der Maltoserast macht. Achtet auf: malzig-süßlich, dezenter Hopfen. Fehlt euch etwas? Meist Wärme und Körper.",
  a:"<p><b>Süße-Probe:</b> Mit einem Löffel etwas Flüssigkeit vom Rand nehmen, abkühlen lassen und probieren. Nach der nächsten Rast vergleichen.</p><p><b>Bottle Art, Runde 1:</b> Muster auf Papier skizzieren, dann die erste Flasche bemalen.</p>"},
 {t:"16:05",n:"Verzuckerung",m:20,c:72,o:"Zweite Zuckerstufe bei 72 °C. Jetzt entsteht der Körper, das, was ein Bier vollmundig macht.",h:"Jodprobe: Farbumschlag live",
  s:["Bei 72 °C vom Herd, Deckel und Handtücher","Nach 10 Minuten umrühren und messen","Nebenbei: 3,15 l Nachguss im 4-l-Topf aufsetzen, Ziel 78 °C","Nach 20 Minuten unter Rühren auf 78 °C"],
  w:"<p>Die Alpha-Amylase macht aus Stärke Zucker, den die Hefe nicht vergären kann. Der bleibt im Bier und gibt Körper und Süße. Wer hier länger rastet, bekommt ein vollmundiges, malziges Bier.</p>",
- b:"Märzen oder Festbier",bd:"Zum Beispiel ein Oktoberfest-Märzen. Vergleicht den Körper mit dem Alkoholfreien von vorhin.",
+ b:"Mönchshof Weihnachtsbier",bd:"Ein Festbier: stärker eingebraut mit 13,3 % Stammwürze und 5,6 % Alkohol. Euer Pils hat etwa 11–12 %. Mehr Stammwürze heißt mehr Malz, also mehr Körper und Alkohol. Achtet auf: vollmundig, malzig-rund, leichte Süße. Vergleicht den Körper direkt mit dem Clausthaler.",
  a:"<p><b>Jodprobe (optional):</b> Einen Teelöffel Würze auf einen weißen Teller, einen Tropfen Jodtinktur oder Betaisodona daneben, zusammenlaufen lassen. Blau-schwarz heißt, es ist noch Stärke drin, also länger rasten. Braun-gelb heißt, alles ist verzuckert. Die Probe danach wegwerfen, nie zurück in den Topf.</p>"},
 {t:"16:35",n:"Abmaischen",m:10,c:78,o:"Letzte Rast bei 78 °C. Danach wird es heiß und handfest, also jetzt in Ruhe die Handgriffe fürs Läutern absprechen.",h:"Briefing fürs Läutern",
  s:["Bei 78 °C vom Herd, Deckel drauf","Nachguss hat 78 °C","Sieb mit Geschirrtuch auf den Eimer setzen","Handschuhe an, rutschfeste Unterlage unter den Eimer"],
@@ -281,27 +282,27 @@ const S=[
 {t:"16:45",n:"Läutern",m:20,o:"Jetzt trennen wir Flüssigkeit und Malz. Langsam gießen, ruhig arbeiten, Handschuhe an.",h:"Die erste goldene Vorderwürze",
  s:["Maische langsam ins Tuch im Sieb gießen","Abtropfen lassen","Mit dem 78 °C heißen Nachguss langsam übergießen","Tuch zubinden und vorsichtig ausdrücken","Sobald ein Topf voll ist: schon auf den Herd, Hitze an"],
  w:"<p>Die Malzschalen im Tuch wirken wie ein Filter. Durch Absetzen und Kaltlagern wird unser Pils trotzdem schön klar. Lässt man die Trübstoffe bewusst drin und trinkt das Bier jung, wird es ein Kellerbier.</p>",
- b:"Kellerbier",bd:"Naturtrüb, mild und hefig, zum Beispiel ein fränkisches Zwickl.",
+ b:"Störtebeker Keller-Bier 1402",bd:"Untergärig, unfiltriert und nach Pilsener Brauart, 4,8 %. Das ist das Bier, das eurem am nächsten kommt. Achtet auf: Zitrus, grüner Apfel, Birne, Kräuter und Gras, dezente Bittere, leicht trüb. Laut Etikett feinherb-weich.",
  a:"<p><b>Treber probieren:</b> Die ausgelaugten Malzreste schmecken nur noch nach Getreide, der Zucker ist jetzt in der Würze. Nicht wegwerfen: 250 g Treber in einen normalen Brotteig ergeben Treberbrot.</p>"},
 {t:"17:05",n:"Hopfenkochen",m:90,o:"Der Höhepunkt am Herd: 90 Minuten sprudelnd kochen in zwei Töpfen, Hopfen in zwei Gaben. Gleich duftet die ganze Küche nach Bier. Zur Halbzeit Rollen tauschen.",h:"Hopfengabe, Quiz und Bottle Art, Runde 2",
- s:["Vorderwürze auf 5-l- und 4-l-Topf aufteilen, je höchstens zwei Drittel voll","Beide sprudelnd kochen, erst dann den Timer starten","Minute 0: Bitterhopfen (ca. 9 g) halbe-halbe in beide Töpfe","Minute 45: Rollen tauschen","Minute 80: Aromahopfen (4 g) halbe-halbe in beide Töpfe"],
+ s:["Vorderwürze auf 5-l- und 4-l-Topf aufteilen, je höchstens zwei Drittel voll","Beide sprudelnd kochen, erst dann den Timer starten","Minute 0: Bitterhopfen 8,5 g (60 ÷ 7,1 % Alpha) halbe-halbe in beide Töpfe","Minute 45: Rollen tauschen","Minute 80: Aromahopfen (4 g) halbe-halbe in beide Töpfe"],
  x:"Würze kocht gerne über. Beim Aufkochen am Topf bleiben und die Hitze kurz runterdrehen, wenn Schaum hochsteigt.",
  w:"<p>Je länger Hopfen kocht, desto mehr Bittere gibt er ab und desto mehr Aroma verdampft. Gibt man nach dem Kochen und sogar während der Gärung noch Hopfen dazu (Kalthopfung), entsteht ein India Pale Ale voller Frucht.</p>",
- b:"IPA",bd:"Riecht ihr Zitrus oder Mango? Das sind Hopfenaromen, keine Fruchtzusätze.",
+ b:"Störtebeker Pazifik-Ale",bd:"Ein India Pale Ale, obergärig, 6,5 %. Der Name kommt vom Hopfen aus drei Kontinenten rund um den Pazifik. Achtet auf: Mango, Ananas, Maracuja und eine kräftige Herbe. Das ist alles Hopfen, keine Frucht. Euer Perle-Hopfen riecht dagegen würzig und kräuterig.",
  a:"<p><b>Hopfentee:</b> 1 übriges Pellet 5 Minuten in heißem Wasser ziehen lassen und probieren. So schmeckt Hopfen pur.</p><p><b>Bier-Quiz</b> und <b>Bottle Art, Runde 2</b>: beide im Menü.</p>"},
 {t:"18:55",n:"Kühlen",m:30,o:"Schnell runter mit der Temperatur. Ab jetzt ist jede Berührung eine Hygienefrage.",h:"Bier vor der Gärung probieren",
  s:["Beide Töpfe mit Deckel ins Eiswasser","Eiswasser nachfüllen, wenn es warm wird","Eimer, Sieb, Kelle und Gärröhrchen abkochen oder heiß ausspülen","Ziel: ca. 12–15 °C"],
  x:"Die Töpfe sind schwer und heiß. Zu zweit tragen und das Spülbecken vorher leer räumen.",
- w:"<p>Mit obergäriger Hefe dürften wir schon bei 18–20 °C anstellen, dann würde es ein Kölsch oder Alt. Unsere untergärige Pilshefe mag es kühler.</p>",
- b:"Kölsch oder Alt",bd:"Beide obergärig und trotzdem mild. Das Kölsch ist der hellste Verwandte eures Pils.",
+ w:"<p>Mit obergäriger Hefe dürften wir schon bei 18–20 °C anstellen. Daraus werden Weizen, Ale oder Gose, fruchtiger und würziger. Unsere untergärige Pilshefe mag es kühler und macht ein klares, schlankes Bier.</p><p>Vergleicht noch einmal die Reste vom Franziskaner und vom Pazifik-Ale: Beide sind obergärig.</p>",
+ b:"Ritterguts Gose",bd:"Die Leipziger Spezialität und die älteste noch existierende Gose-Marke, seit 1824. Obergärig mit echter Gosehefe, dazu eine Milchsäuregärung, Koriander und Salz. Achtet auf: frische Säure, Zitrus, eine feine Salzigkeit und würzigen Koriander. Kaum Bittere. Nach dem Reinheitsgebot wäre sie wegen Salz und Koriander nicht erlaubt.",
  a:"<p><b>Würze probieren:</b> Mit einem abgekochten Löffel. So schmeckt Bier vor der Gärung: süß, bitter und ohne Alkohol.</p>"},
 {t:"19:25",n:"Anstellen",m:20,o:"Finale: Die Hefe kommt rein. Ab jetzt arbeitet sie, nicht mehr wir. Zum Abschluss der Brauergruß, die Taufe und das Pils-Duell.",h:"Taufe und blindes Pils-Duell",
  s:["Würze 15 Minuten absetzen lassen, Bodensatz im Topf lassen","Durchs feine Sieb in den Eimer umfüllen","Kräftig belüften: zwischen Eimer und Topf hin- und hergießen","Hefe aufstreuen","Abdecken: Gärröhrchen, Folie mit Gummiband oder Deckel","Eimer an den kühlen Ort","Brauergruß, dann aufräumen"],
  w:"<p>Die Hefe braucht am Anfang Sauerstoff, um sich zu vermehren, darum belüften wir jetzt kräftig. Später ist Sauerstoff schlecht, weil das Bier sonst alt schmeckt.</p>",
- b:"Pils-Duell, blind",bd:"Ein herbes Pils (z. B. Jever) gegen ein mildes (z. B. Pilsner Urquell). Einer schenkt verdeckt ein, der andere rät. In welche Richtung soll euer Pils gehen?",
+ b:"Pils-Duell, blind",bd:"Störtebeker Pilsener gegen Pilsner Urquell. Einer schenkt verdeckt ein, der andere rät. Störtebeker (4,9 %, gehaltvoll-herb): hell und klar, Zitrone, Kräuter, Gras, herber Abgang. Pilsner Urquell (4,4 %, das Original von 1842): etwas dunkler golden, weiches Wasser, Saazer Hopfen, Malzsüße mit Karamell und Brot, oft auch eine leichte Butternote. In welche Richtung soll euer Pils gehen?",
  a:"<p><b>Taufe:</b> Gebt eurem Bier einen Namen und schreibt ihn mit Datum auf den Eimer.</p>"}
 ];
-const Q=[["Seit wann gibt es das Reinheitsgebot?",["1516","1842","1906"],0,"Erlassen 1516 in Bayern."],["Welche Zutat fehlte 1516 im Reinheitsgebot?",["Hopfen","Hefe","Malz"],1,"Die Hefe kannte man noch nicht. Gegoren hat es trotzdem."],["Mit welcher Pflanze ist Hopfen verwandt?",["Hanf","Weizen","Efeu"],0,"Beide gehören zu den Hanfgewächsen."],["Wo wurde das erste Pils gebraut?",["Pilsen","Pilsum","Dortmund"],0,"1842 im böhmischen Pilsen."],["Was passiert bei 64 °C in der Maische?",["Eiweiß zerfällt","Zucker entsteht","Hopfen wirkt"],1,"Die Beta-Amylase macht aus Stärke vergärbaren Zucker."],["Woher kommt das Bananenaroma im Weizen?",["Vom Weizen","Von der Hefe","Vom Hopfen"],1,"Die Weizenbierhefe bildet Banane und Nelke."],["Was macht späte Hopfengabe?",["Mehr Bittere","Mehr Aroma","Mehr Alkohol"],1,"Spät gekocht bleibt der Duft im Bier."],["Warum wird beim Anstellen belüftet?",["Für den Schaum","Für die Hefe","Gegen Keime"],1,"Die Hefe braucht am Anfang Sauerstoff zum Vermehren."]];
+const Q=[["Seit wann gibt es das Reinheitsgebot?",["1516","1842","1906"],0,"Erlassen 1516 in Bayern."],["Welche Zutat fehlte 1516 im Reinheitsgebot?",["Hopfen","Hefe","Malz"],1,"Die Hefe kannte man noch nicht. Gegoren hat es trotzdem."],["Mit welcher Pflanze ist Hopfen verwandt?",["Hanf","Weizen","Efeu"],0,"Beide gehören zu den Hanfgewächsen."],["Wo wurde das erste Pils gebraut?",["Pilsen","Pilsum","Dortmund"],0,"1842 im böhmischen Pilsen."],["Was passiert bei 64 °C in der Maische?",["Eiweiß zerfällt","Zucker entsteht","Hopfen wirkt"],1,"Die Beta-Amylase macht aus Stärke vergärbaren Zucker."],["Woher kommt das Bananenaroma im Weizen?",["Vom Weizen","Von der Hefe","Vom Hopfen"],1,"Die Weizenbierhefe bildet Banane und Nelke."],["Was macht späte Hopfengabe?",["Mehr Bittere","Mehr Aroma","Mehr Alkohol"],1,"Spät gekocht bleibt der Duft im Bier."],["Was ist in der Gose drin, das das Reinheitsgebot nicht erlaubt?",["Zucker","Salz und Koriander","Weizen"],1,"Salz und Koriander. Deshalb heißt die Gose offiziell Bierspezialität."],["Warum wird beim Anstellen belüftet?",["Für den Schaum","Für die Hefe","Gegen Keime"],1,"Die Hefe braucht am Anfang Sauerstoff zum Vermehren."]];
 
 const $=id=>document.getElementById(id);
 const st={i:0,done:{},end:null,left:null,ti:0,rang:0,r:{},ar:{},tp:{},q:{}};
@@ -314,7 +315,7 @@ $('startfacts').innerHTML=FACTS.map(f=>`<div><span class="num">${f[0]}</span><di
 $('after').innerHTML=AFTER.map(f=>`<div><span class="num">${f[0]}</span><div><h3>${f[1]}</h3><p>${f[2]}</p></div></div>`).join('');
 $('roles').innerHTML=ROLES.map((r,k)=>`<div><span class="num">${k+1}</span><div><h3>${r[0]}</h3><p style="color:var(--soft);margin:0">${r[1]}</p></div></div>`).join('');
 $('rules').innerHTML=RULES.map(r=>`<div><h3>${r[0]}</h3><p>${r[1]}</p></div>`).join('');
-function chk(id,arr,key){$(id).innerHTML=arr.map((t,j)=>`<li><label><input type="checkbox" data-k="${key}${j}" ${st.done[key+j]?'checked':''}><span>${t}</span></label></li>`).join('')}
+function chk(id,arr,key,def){$(id).innerHTML=arr.map((t,j)=>`<li><label><input type="checkbox" data-k="${key}${j}" ${(st.done[key+j]??def)?'checked':''}><span>${t}</span></label></li>`).join('')}
 
 function route(){
   const h=(location.hash||'#start').slice(1),p=PAGES.some(x=>x[0]===h)?h:'start';
@@ -402,7 +403,7 @@ $('qreset').addEventListener('click',()=>{st.q={};save();quiz()});
 function start(d){
   let saved={};try{saved=JSON.parse(localStorage.getItem('brautag2')||'{}')}catch(e){}
   Object.assign(st,saved,d||{});
-  chk('buy',BUY,'b');chk('eve',EVE,'e');
+  chk('have',HAVE,'h',true);chk('buy',BUY,'n');chk('eve',EVE,'e');
   show();quiz();route();setInterval(tick,1000);
 }
 window.claude?.hot?.snapshot?.(()=>st);
